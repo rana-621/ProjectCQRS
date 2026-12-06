@@ -1,6 +1,9 @@
-﻿using HrLeaveManagementMVC.Services.Base;
+﻿using HrLeaveManagementMVC.Contracts;
+using HrLeaveManagementMVC.Services;
+using HrLeaveManagementMVC.Services.Base;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Reflection;
 
 namespace HR.LeaveManagement.MVC.Extensions;
 
@@ -40,10 +43,10 @@ public static class ServiceCollectionExtensions
         });
 
         // AutoMapper
-        //services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         // MVC Services
-        //services.AddScoped<ILeaveTypeService, LeaveTypeService>();
+        services.AddScoped<ILeaveTypeService, LeaveTypeService>();
         //services.AddScoped<ILeaveAllocationService, LeaveAllocationService>();
         //services.AddScoped<ILeaveRequestService, LeaveRequestService>();
 
