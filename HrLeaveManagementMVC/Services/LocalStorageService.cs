@@ -13,7 +13,7 @@ namespace HrLeaveManagementMVC.Services
             {
                 AutoLoad = true,
                 AutoSave = true,
-                Filename = "HR.LEAVEMANAG"
+                Filename = "HR.LEAVEMGMT"
             };
             _storage = new LocalStorage(config);
         }

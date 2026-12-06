@@ -27,6 +27,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HR.LeaveManagement.API", "H
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HrLeaveManagementMVC", "HrLeaveManagementMVC\HrLeaveManagementMVC.csproj", "{C599E174-CCD3-4022-A9A8-8F699D74E278}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HRLeaveManagementApplicationUnitTests", "HRLeaveManagementApplicationUnitTests\HRLeaveManagementApplicationUnitTests.csproj", "{08F5B2B8-9AC0-4091-9D60-32FF5711C7B4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,6 +59,10 @@ Global
 		{C599E174-CCD3-4022-A9A8-8F699D74E278}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C599E174-CCD3-4022-A9A8-8F699D74E278}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C599E174-CCD3-4022-A9A8-8F699D74E278}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08F5B2B8-9AC0-4091-9D60-32FF5711C7B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08F5B2B8-9AC0-4091-9D60-32FF5711C7B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08F5B2B8-9AC0-4091-9D60-32FF5711C7B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08F5B2B8-9AC0-4091-9D60-32FF5711C7B4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -72,6 +78,7 @@ Global
 		{FDFA0DEC-2B3A-4B7C-A25D-EB92A72E86F8} = {E4E59249-6029-4540-A199-E78A04AF45A6}
 		{79EF5BA3-571A-419B-B6D2-6918466E1A43} = {3D810B55-AF90-4D88-8FAF-747C1885F2E3}
 		{C599E174-CCD3-4022-A9A8-8F699D74E278} = {E91AC13A-D4EF-440A-860E-678A1C5267E9}
+		{08F5B2B8-9AC0-4091-9D60-32FF5711C7B4} = {A640C83E-0451-413E-9CD0-C907A09C4163}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {853625F2-1A20-4368-8B0E-D85F8F56C6F2}
