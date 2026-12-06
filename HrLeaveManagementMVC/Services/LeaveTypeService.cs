@@ -1,14 +1,51 @@
-﻿using HrLeaveManagementMVC.Contracts;
+﻿using AutoMapper;
+using HrLeaveManagementMVC.Contracts;
 using HrLeaveManagementMVC.Models;
 using HrLeaveManagementMVC.Services.Base;
 
 namespace HrLeaveManagementMVC.Services
 {
-    public class LeaveTypeService : ILeaveTypeService
+    public class LeaveTypeService : BaseHttpService, ILeaveTypeService
     {
+
+        private readonly ILocalStorageService _localStorage;
+        private readonly IMapper _mapper;
+        private readonly IClient _client;
+
+        public LeaveTypeService(ILocalStorageService localStorage, IMapper mapper, IClient client) : base(client, localStorage)
+        {
+            _localStorage = localStorage;
+            _mapper = mapper;
+            _client = client;
+        }
+
         public Task<Response<int>> CreateLeaveType(CreateLeaveTypeVM leaveType)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var response = new Response<int>();
+                CreateLeaveTypeDto createLeaveType = _mapper.Map<CreateLeaveTypeDto>(leaveType);
+                AddBearerToken();
+                var apiResponse = _client.LeaveTypesPOSTAsync(createLeaveType);
+                if (apiResponse.Success)
+                {
+                    response.Data = apiResponse.Id;
+                    response.Success = true;
+
+                }
+                else
+                {
+                    foreach (var error in apiResponse.Errors)
+                    {
+                        response.ValidationErrors += error + Environment.NewLine;
+                    }
+                }
+                return response;
+            }
+            catch (ApiException ex)
+            {
+                return ConvertApiExceptions<int>(ex);
+            }
         }
 
         public Task DeleteLeaveType(LeaveTypeVM leaveType)
