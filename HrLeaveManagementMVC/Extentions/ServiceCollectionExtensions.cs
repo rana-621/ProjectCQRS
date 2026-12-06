@@ -4,8 +4,8 @@ using HrLeaveManagementMVC.Services.Base;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Reflection;
-
 namespace HR.LeaveManagement.MVC.Extensions;
+
 
 public static class ServiceCollectionExtensions
 {

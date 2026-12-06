@@ -1,6 +1,13 @@
-﻿namespace HrLeaveManagementMVC.Contracts
+﻿using HrLeaveManagementMVC.Models;
+using HrLeaveManagementMVC.Services.Base;
+
+namespace HrLeaveManagementMVC.Contracts;
+
+public interface ILeaveTypeService
 {
-    public interface ILeaveTypeService
-    {
-    }
+    Task<List<LeaveTypeVM>> GetLeaveTypes();
+    Task<LeaveTypeVM> GetLeaveTypeDetails(int id);
+    Task<Response<int>> CreateLeaveType(CreateLeaveTypeVM leaveType);
+    Task UpdateLeaveType(LeaveTypeVM leaveType);
+    Task DeleteLeaveType(LeaveTypeVM leaveType);
 }
