@@ -14,19 +14,19 @@ namespace HrLeaveManagementMVC.Services
 
         public LeaveTypeService(ILocalStorageService localStorage, IMapper mapper, IClient client) : base(client, localStorage)
         {
-            _localStorage = localStorage;
-            _mapper = mapper;
-            _client = client;
+            this._localStorage = localStorage;
+            this._mapper = mapper;
+            this._client = client;
         }
 
-        public Task<Response<int>> CreateLeaveType(CreateLeaveTypeVM leaveType)
+        public async Task<Response<int>> CreateLeaveType(CreateLeaveTypeVM leaveType)
         {
             try
             {
                 var response = new Response<int>();
                 CreateLeaveTypeDto createLeaveType = _mapper.Map<CreateLeaveTypeDto>(leaveType);
                 AddBearerToken();
-                var apiResponse = _client.LeaveTypesPOSTAsync(createLeaveType);
+                var apiResponse = await _client.LeaveTypesPOSTAsync(createLeaveType);
                 if (apiResponse.Success)
                 {
                     response.Data = apiResponse.Id;
@@ -48,14 +48,15 @@ namespace HrLeaveManagementMVC.Services
             }
         }
 
-        public Task DeleteLeaveType(LeaveTypeVM leaveType)
+        public Task<Response<int>> DeleteLeaveType(int id)
         {
             throw new NotImplementedException();
         }
 
-        public Task<LeaveTypeVM> GetLeaveTypeDetails(int id)
+        public async Task<LeaveTypeVM> GetLeaveTypeDetails(int id)
         {
-            throw new NotImplementedException();
+            var leaveType = await _client.leaveTypesGETAsync(id);
+            return _mapper.Map<LeaveTypeVM>(leaveType);
         }
 
         public Task<List<LeaveTypeVM>> GetLeaveTypes()
@@ -63,7 +64,7 @@ namespace HrLeaveManagementMVC.Services
             throw new NotImplementedException();
         }
 
-        public Task UpdateLeaveType(LeaveTypeVM leaveType)
+        public Task<Response<int>> UpdateLeaveType(int id, LeaveTypeVM leaveType)
         {
             throw new NotImplementedException();
         }
