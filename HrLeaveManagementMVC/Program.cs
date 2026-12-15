@@ -1,5 +1,5 @@
 namespace HrLeaveManagementMVC;
-using HR.LeaveManagement.MVC.Extensions;
+using HrLeaveManagementMVC.Extensions;
 
 public class Program
 {

@@ -28,8 +28,8 @@ public class LeaveTypesController : Controller
         return Ok(leaveTypes);
     }
 
-    [HttpGet("{id}")]
-    public async Task<ActionResult<LeaveTypeDto>> Get(int id)
+    [HttpGet("{id}", Name = "GetLeaveTypeById")]
+    public async Task<ActionResult<LeaveTypeDto>> GetById(int id)
     {
         var leaveType = await _mediator.Send(new GetLeaveTypeDetailRequest { Id = id });
         return Ok(leaveType);

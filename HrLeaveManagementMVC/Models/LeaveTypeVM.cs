@@ -1,6 +1,20 @@
-﻿namespace HrLeaveManagementMVC.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace HrLeaveManagementMVC.Models;
+
+
+public class LeaveTypeVM : CreateLeaveTypeVM
 {
-    public class LeaveTypeVM
-    {
-    }
+    public int Id { get; set; }
 }
+
+public class CreateLeaveTypeVM
+{
+    [Required]
+    public string Name { get; set; }
+
+    [Required]
+    [Display(Name = "Default Number Of Days")]
+    public int DefaultDays { get; set; }
+}
+

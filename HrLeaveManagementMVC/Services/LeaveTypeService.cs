@@ -12,7 +12,7 @@ namespace HrLeaveManagementMVC.Services
         private readonly IMapper _mapper;
         private readonly IClient _client;
 
-        public LeaveTypeService(ILocalStorageService localStorage, IMapper mapper, IClient client) : base(client, localStorage)
+        public LeaveTypeService(ILocalStorageService localStorage, IMapper mapper, Client client) : base(client, localStorage)
         {
             this._localStorage = localStorage;
             this._mapper = mapper;
@@ -48,14 +48,10 @@ namespace HrLeaveManagementMVC.Services
             }
         }
 
-        public Task<Response<int>> DeleteLeaveType(int id)
-        {
-            throw new NotImplementedException();
-        }
 
         public async Task<LeaveTypeVM> GetLeaveTypeDetails(int id)
         {
-            var leaveType = await _client.leaveTypesGETAsync(id);
+            var leaveType = await _client.GetLeaveTypeByIdAsync(id);
             return _mapper.Map<LeaveTypeVM>(leaveType);
         }
 
@@ -65,6 +61,11 @@ namespace HrLeaveManagementMVC.Services
         }
 
         public Task<Response<int>> UpdateLeaveType(int id, LeaveTypeVM leaveType)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<Response<int>> DeleteLeaveType(int id)
         {
             throw new NotImplementedException();
         }
