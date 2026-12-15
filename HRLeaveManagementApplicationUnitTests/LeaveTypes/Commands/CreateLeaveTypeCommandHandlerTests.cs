@@ -1,14 +1,14 @@
-﻿using AutoMapper;
+﻿//using AutoMapper;
 
-namespace HRLeaveManagementApplicationUnitTests.LeaveTypes.Commands;
+//namespace HRLeaveManagementApplicationUnitTests.LeaveTypes.Commands;
 
-public class CreateLeaveTypeCommandHandlerTests
-{
-    private readonly IMapper _mapper;
-    //private readonly Mock<ILeaveTypeRepository> _mockRepo;
+//public class CreateLeaveTypeCommandHandlerTests
+//{
+//    private readonly IMapper _mapper;
+//    //private readonly Mock<ILeaveTypeRepository> _mockRepo;
 
-    public CreateLeaveTypeCommandHandlerTests()
-    {
+//    public CreateLeaveTypeCommandHandlerTests()
+//    {
 
-    }
-}
+//    }
+//}

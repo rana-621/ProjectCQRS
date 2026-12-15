@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using HR.LeaveManagement.Application.DTOs.LeaveType;
+﻿using HR.LeaveManagement.Application.DTOs.LeaveType;
 using HR.LeaveManagement.Application.Features.LeaveTypes.Requests.Commands;
 using HR.LeaveManagement.Application.Features.LeaveTypes.Requests.Queries;
 using HR.LeaveManagement.Application.Responses;
@@ -14,11 +13,11 @@ namespace HR.LeaveManagement.API.Controllers;
 public class LeaveTypesController : Controller
 {
     private readonly IMediator _mediator;
-    private readonly IMapper _mapper;
 
     public LeaveTypesController(IMediator mediator)
     {
         _mediator = mediator;
+
     }
 
     [HttpGet]
