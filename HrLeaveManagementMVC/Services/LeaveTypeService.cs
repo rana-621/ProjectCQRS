@@ -55,9 +55,10 @@ namespace HrLeaveManagementMVC.Services
             return _mapper.Map<LeaveTypeVM>(leaveType);
         }
 
-        public Task<List<LeaveTypeVM>> GetLeaveTypes()
+        public async Task<List<LeaveTypeVM>> GetLeaveTypes()
         {
-            throw new NotImplementedException();
+            var leaveType = await _client.LeaveTypesGETAsync();
+            return _mapper.Map<List<LeaveTypeVM>>(leaveType);
         }
 
         public Task<Response<int>> UpdateLeaveType(int id, LeaveTypeVM leaveType)
@@ -65,9 +66,17 @@ namespace HrLeaveManagementMVC.Services
             throw new NotImplementedException();
         }
 
-        public Task<Response<int>> DeleteLeaveType(int id)
+        public async Task<Response<int>> DeleteLeaveType(int id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                await _client.LeaveTypesDELETEAsync(id);
+                return new Response<int>() { Success = true };
+            }
+            catch (ApiException ex)
+            {
+                return ConvertApiExceptions<int>(ex);
+            }
         }
     }
 }
