@@ -47,9 +47,9 @@ public class LeaveTypesController : Controller
 
 
     [HttpPut]
-    public async Task<ActionResult> Put(int id, [FromBody] CreateLeaveTypeDto leaveType)
+    public async Task<ActionResult> Put(int id, [FromBody] LeaveTypeDto leaveType)
     {
-        var command = new CreateLeaveTypeCommand { LeaveTypeDto = leaveType };
+        var command = new UpdateLeaveTypeCommand { LeaveTypeDto = leaveType };
         await _mediator.Send(command);
         return NoContent();
     }
