@@ -34,6 +34,7 @@ public static class ServiceCollectionExtensions
 
         // Application Services
         services.AddTransient<IAuthenticationService, AuthenticationService>();
+        services.AddScoped<ILocalStorageService, LocalStorageService>();
 
         // API Client
         services.AddHttpClient<IClient, Client>(client =>
@@ -41,7 +42,8 @@ public static class ServiceCollectionExtensions
             client.BaseAddress = new Uri(
                 configuration["ApiSettings:BaseUrl"]!);
         });
-
+        services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        services.AddScoped<ILeaveTypeService, LeaveTypeService>();
         // AutoMapper
         services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
