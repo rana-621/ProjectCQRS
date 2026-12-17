@@ -12,7 +12,7 @@ namespace HrLeaveManagementMVC.Services
         private readonly IMapper _mapper;
         private readonly IClient _client;
 
-        public LeaveTypeService(ILocalStorageService localStorage, IMapper mapper, Client client) : base(client, localStorage)
+        public LeaveTypeService(ILocalStorageService localStorage, IMapper mapper, IClient client) : base(client, localStorage)
         {
             this._localStorage = localStorage;
             this._mapper = mapper;
